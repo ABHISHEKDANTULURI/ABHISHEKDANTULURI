@@ -1,5 +1,5 @@
 # 💫 About Me:
-I am an AI Engineer with experience in building intelligent systems and data-driven solutions. I specialize in applied AI, machine learning, and scalable system design, with a strong focus on developing practical solutions that enhance business processes and decision-making. My work spans across AI/ML engineering, data analysis, and system integration, enabling me to deliver efficient and impactful technology solutions.
+I am an AI Engineer with experience in building intelligent systems and data driven solutions. I specialize in applied AI, machine learning, and scalable system design, with a strong focus on developing practical solutions that enhance business processes and decision-making. My work spans across AI/ML engineering, data analysis, and system integration, enabling me to deliver efficient and impactful technology solutions.
 
 
 ## 🌐 Socials:
