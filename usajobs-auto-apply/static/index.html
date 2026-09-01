@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>USAJOBS Auto-Apply Assistant</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header>
+  <div>
+    <h1>USAJOBS Auto-Apply Assistant</h1>
+    <p>Searches, scores, and drafts application materials. You still click "Submit" on the government site yourself.</p>
+  </div>
+  <div class="actions">
+    <button id="search-now-btn" class="secondary" disabled>Search USAJOBS now</button>
+  </div>
+</header>
+
+<div class="tabs">
+  <div class="tab active" data-view="profile">Profile</div>
+  <div class="tab" data-view="board">Applications</div>
+</div>
+
+<main>
+  <div class="disclaimer">
+    This tool only reads public postings from the official USAJOBS API and drafts materials for you to review.
+    It never logs into USAJOBS or an agency system and never submits an application on your behalf — federal
+    applications carry legal certifications, so the final click is always yours.
+  </div>
+
+  <section id="view-profile" class="view active">
+    <div class="panel">
+      <h2 style="margin-top:0;font-size:15px;">Your profile</h2>
+      <form id="profile-form">
+        <div class="grid">
+          <div class="field">
+            <label>Name</label>
+            <input type="text" name="name" required />
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="email" name="email" required />
+          </div>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label>Keywords (comma-separated, e.g. "data analyst, python")</label>
+            <input type="text" name="keywords" />
+          </div>
+          <div class="field">
+            <label>Skills (comma-separated)</label>
+            <input type="text" name="skills" />
+          </div>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label>Locations (comma-separated USAJOBS location names)</label>
+            <input type="text" name="locations" placeholder="Washington, DC" />
+          </div>
+          <div class="field">
+            <label>Occupational series codes (comma-separated, e.g. 2210,1550)</label>
+            <input type="text" name="series_codes" />
+          </div>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label>Min GS grade</label>
+            <input type="number" name="min_grade" min="1" max="15" />
+          </div>
+          <div class="field">
+            <label>Max GS grade</label>
+            <input type="number" name="max_grade" min="1" max="15" />
+          </div>
+          <div class="field">
+            <label>Auto-queue score threshold (0-100)</label>
+            <input type="number" name="auto_queue_threshold" min="0" max="100" value="70" />
+          </div>
+        </div>
+        <div class="grid">
+          <div class="field checkbox-row">
+            <input type="checkbox" id="remote_ok" name="remote_ok" />
+            <label for="remote_ok" style="margin:0;">Open to remote/nationwide postings</label>
+          </div>
+          <div class="field checkbox-row">
+            <input type="checkbox" id="veteran_preference" name="veteran_preference" />
+            <label for="veteran_preference" style="margin:0;">Veteran's preference applies</label>
+          </div>
+          <div class="field checkbox-row">
+            <input type="checkbox" id="auto_generate_documents" name="auto_generate_documents" checked />
+            <label for="auto_generate_documents" style="margin:0;">Auto-draft resume/cover letter for strong matches</label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Security clearance (if any)</label>
+          <input type="text" name="security_clearance" />
+        </div>
+        <div class="field">
+          <label>Master resume text</label>
+          <textarea name="resume_text" rows="10" placeholder="Paste your resume text here. This is the only source of facts used when drafting tailored materials -- nothing is invented."></textarea>
+        </div>
+        <div class="actions">
+          <button type="submit">Save profile</button>
+        </div>
+        <div id="profile-status" class="status-msg"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="view-board" class="view">
+    <div class="panel" style="margin-bottom:14px;">
+      <div class="actions">
+        <button id="refresh-board-btn" class="secondary">Refresh</button>
+        <span id="board-status" class="status-msg"></span>
+      </div>
+    </div>
+    <div id="kanban" class="kanban"></div>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
